@@ -1,0 +1,63 @@
+# Needs Specification Partner NS01b
+
+Last updated: 2026-12-25
+
+A web page that gathers the known facts about a project, in any field, and writes a brief for any AI assistant. The assistant then asks one question at a time and writes a needs specification, or reviews and updates one that already exists. It never suggests solutions. No AI runs on the page, and nothing a user types is sent anywhere.
+
+- `index.html`: the whole page. Edit "COURSE SETTINGS" near the top of its script for each course: instructor contact, AI policy, course files, and which AI tools each organization has cleared.
+- `reference/Sample Outdated Specification.docx`: a fictional document for testing the review.
+- `.nojekyll`: tells GitHub to serve the files as they are.
+- There is no `use-cases.html` yet. Add it after the first real test.
+
+Direct links open the page already set for one audience: add `#student`, `#nonprofit` or `#drexel-senior-design` to its address.
+
+## Where things are in the script
+
+- `STARTS`: the six starting points. "We have a specification to review" and "We're completing a specification" have their own paths.
+- `FIELDS`: the ten types of project, with their disciplines and examples.
+- `PACKS`: what each field adds to the topics: four topics, typical conflicts and guidance. `src:'draft'` shows users a note that nobody in the field has reviewed it. Change it to `'july'` only after someone has.
+- `topics()`: the eleven topics, and the five in the short version.
+- `est()`: the estimated number of questions. These numbers have not been tested. If you change the stages in `brief()`, change them to match.
+- `checks()`: the gaps and conflicts the page finds. It never judges the problem statement.
+
+To update the version, change `VERSION` at the top of the script. The page, the brief and the saved files all show it. Change the title and date in this file too.
+
+## Planted flaws, for testing
+
+**New project example.** The page should catch four: the finish date is before the first meeting (which can be right, so the page only asks), the firm budget has no amount, nobody knows who decides, and the assignment is not listed as a document. The assistant should catch a fifth: the problem statement names a solution, a constructed wetland.
+
+**Review example.** The page should catch five: the finish date has passed, the firm budget has no amount, "Nothing yet" is chosen beside a real change, the specification is over a year old, and it is not listed as a document.
+
+**Sample outdated specification.** The assistant should catch these:
+
+1. The problem names a solution, a timber footbridge.
+2. Lighting is both excluded and included (section 2).
+3. No objective can be measured, and low cost is set beside long life without saying which governs (section 4).
+4. The crossing must work for someone in a wheelchair, but access is by steps (section 5).
+5. The permit has no named authority, and the time allowed has no basis (section 6).
+6. There is no survey, although flooding is reported (section 7).
+7. The funding is $60,000 in section 8 and $40,000 in section 9.
+8. The finish date, August 20, 2025, has passed (section 8).
+9. Nothing says who will maintain it.
+10. The principal has changed since it was written.
+
+## What changed
+
+**NS01b (2026-12-25)**: a first version is usually a draft, and the tool now says so.
+
+- Every specification has a status line: DRAFT, with the number of open questions, or COMPLETE.
+- The page and the assistant offer three choices at the end: stop here, complete it, or go on to solutions.
+- Users can return to the same chat and say "I have answers", or start from the page with "We're completing a specification". New information can come from documents, from answering questions, or both. (`FILLING` in the script holds the steps.)
+
+**NS01a (2026-12-25)**, after the first full session, in Gemini, with the new project example:
+
+- The assistant said it could not make a file, although it can. The brief now tells it to make a Word file, and the page has a ready-made reply if it doesn't.
+- The assistant now shows the open questions near the end and asks who will find out and by when.
+- Gaps found by the page can no longer drop out of the specification.
+- A settled conflict needs a real reason, not only a choice.
+- Only requirements are numbered, not facts.
+- A finish date before the next meeting is raised as a question, not an error.
+
+## Publishing
+
+Put these files at the top of a public repository, then choose Settings, Pages, Deploy from a branch, main, / (root).
