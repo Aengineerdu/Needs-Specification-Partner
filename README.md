@@ -1,4 +1,4 @@
-# Needs Specification Partner NS01b
+# Needs Specification Partner NS01c
 
 Last updated: 2026-12-25
 
@@ -42,6 +42,8 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS01c (2026-12-25)**: the footer now links to AI Partners Home, "See all three AI Partners". Nothing else changed.
 
 **NS01b (2026-12-25)**: a first version is usually a draft, and the tool now says so.
 
