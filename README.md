@@ -1,6 +1,6 @@
-# Needs Specification Partner NS01c
+# Needs Specification Partner NS02a
 
-Last updated: 2026-12-25
+Last updated: 2026-12-27
 
 A web page that gathers the known facts about a project, in any field, and writes a brief for any AI assistant. The assistant then asks one question at a time and writes a needs specification, or reviews and updates one that already exists. It never suggests solutions. No AI runs on the page, and nothing a user types is sent anywhere.
 
@@ -16,15 +16,19 @@ Direct links open the page already set for one audience: add `#student`, `#nonpr
 - `STARTS`: the six starting points. "We have a specification to review" and "We're completing a specification" have their own paths.
 - `FIELDS`: the ten types of project, with their disciplines and examples.
 - `PACKS`: what each field adds to the topics: four topics, typical conflicts and guidance. `src:'draft'` shows users a note that nobody in the field has reviewed it. Change it to `'july'` only after someone has.
-- `topics()`: the eleven topics, and the five in the short version.
-- `est()`: the estimated number of questions. These numbers have not been tested. If you change the stages in `brief()`, change them to match.
+- `topics()`: the twelve topics. `ORDER` sets their order, which differs for software.
+- `FLAGS`: the clicks under "What it involves". `depths()` turns them into deep, brief or skip for each topic, and applies any change the user makes.
+- `WRONG`: the types of problem for "What could go wrong", one list for software and one for everything else. `WRONGTEXT` holds the steps the assistant follows.
+- `est()`: the estimated number of questions, added up from the depth of each topic (`PACE`). One full session has been timed, at about 75 minutes.
 - `checks()`: the gaps and conflicts the page finds. It never judges the problem statement.
 
 To update the version, change `VERSION` at the top of the script. The page, the brief and the saved files all show it. Change the title and date in this file too.
 
 ## Planted flaws, for testing
 
-**New project example.** The page should catch four: the finish date is before the first meeting (which can be right, so the page only asks), the firm budget has no amount, nobody knows who decides, and the assignment is not listed as a document. The assistant should catch a fifth: the problem statement names a solution, a constructed wetland.
+**New project example.** The page should catch five: the finish date is before the first meeting (which can be right, so the page only asks), the firm budget has no amount, nobody knows who decides, nothing is named that could go wrong although it could do harm, and the assignment is not listed as a document. The assistant should catch a sixth: the problem statement names a solution, a constructed wetland.
+
+**Software example.** The page should catch one: nothing is confidential, yet it handles other people's files. The assistant should catch three: "copies" may really mean "moves", the problem names a solution, a script, and the log is a way to meet a need, not the need itself. It should also ask for a second problem before it adds its own.
 
 **Review example.** The page should catch five: the finish date has passed, the firm budget has no amount, "Nothing yet" is chosen beside a real change, the specification is over a year old, and it is not listed as a document.
 
@@ -42,6 +46,23 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS02a (2026-12-27)**, after the first real project, a software one, in Gemini:
+
+- The assistant checks the main verb early. In the test, "copy" had meant "move", and the method "copy, check, delete" ended up as a requirement.
+- When a project changes something that exists, it asks what must survive, such as links and comments. There is a new click for this under "What it involves".
+- Before writing, it checks its notes for hidden methods, undefined words such as "complete", tests that cannot fail, tasks with no owner, and lost dates.
+- The status line, the headings and the open questions stay, whatever layout or design skill is used. Facts that were looked up need a link and a date.
+- For software, it offers to look for an existing tool, starting with what the present products can do.
+- New: a test checklist made from the specification, for any tool found or built.
+
+**NS02 (2026-12-27)**: made to work for software, where errors matter more than approvals.
+
+- New step, "What it involves". A few clicks decide which topics go deep, get one question, or are skipped. Users can change any of it.
+- New topic, "What could go wrong", in every field and deepest for software. Users name problems first. The assistant then adds others by type, and drafts a test for each.
+- The short version for software now covers what it must do and what could go wrong.
+- A fourth choice at the end: look for an existing tool. The assistant searches, shows its sources, and marks each candidate Meets, Fails or Unknown against the specification.
+- Topics left out on purpose are listed with the reason, and do not stop a specification from being complete.
 
 **NS01c (2026-12-25)**: the footer now links to AI Partners Home, "See all three AI Partners". Nothing else changed.
 
