@@ -141,14 +141,14 @@ footer li{overflow-wrap:anywhere}
 <p>The page supports these learning objectives, which for engineering courses relate to ABET Student Outcome 2 (engineering design):</p>
 <ul><li>Tell a problem from a solution, and state the problem without one.</li><li>Identify who is affected, who decides and whose view governs.</li><li>Set objectives that can be measured, and say which governs when two compete.</li><li>Settle conflicting requirements, with reasons.</li><li>Foresee what could go wrong, say what must happen then, and plan a test for it.</li><li>Say what is not known, and plan how to find out.</li></ul>
 <p>The assistant is told never to answer for users or to suggest solutions. The number of questions and the times shown are estimates. Only one full session has been timed, at about 75 minutes. Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p></details>
-<details><summary>Sources</summary><p>The topics, the way of questioning and the layout of the specification come from the Specification Partner Framing Method (v1, July 25, 2026). Guidance for environmental engineering, business, and building renewal comes from its domain packs (July 25 and 26, 2026), shortened. Conflicts for civil and architectural engineering come from the Specification Partner, Engineering Edition (v2, May 2026). The lists of what could go wrong, the rules for how deep each topic goes, and the guidance for every other field were written for this page. They are drafts that nobody in those fields has reviewed.</p></details>
+<details><summary>Sources</summary><p>The topics, the way of questioning and the layout of the specification come from the Specification Partner Framing Method (v1, July 25, 2026). Guidance for environmental engineering, business, and building renewal comes from its domain packs (July 25 and 26, 2026), shortened. Conflicts for civil and architectural engineering come from the Specification Partner, Engineering Edition (v2, May 2026). The lists of what could go wrong, the rules for how deep each topic goes, and the guidance for every other field were written for this page. They are drafts that nobody in those fields has reviewed. In the engineering list, unchecked numbers and systems that do not work together come from Jim Mitchell's experience teaching architectural engineering. That a code is a minimum: <a href="https://codes.iccsafe.org/content/IBC2018P6/effective-use-of-the-international-building-code">International Building Code 2018, Effective Use</a>. Check the edition that applies where you are.</p></details>
 <p>Needs Specification Partner · <span class="ver"></span> · Draft for testing · Next step: <a href="https://aengineerdu.github.io/Solution-Alternatives-Partner/">Solution Alternatives Partner</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'NS02a',date:'2026-12-27'};
+const VERSION={name:'NS02b',date:'2026-12-27'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -236,7 +236,7 @@ const PACKS={
  eng:{A:['Program and functional requirements','what the project must do or hold; capacity; performance standards; accessibility'],B1:['Rules, codes and permits','codes and standards; permits; who has the authority to approve (the authority having jurisdiction); how long approval takes'],B2:['Site and conditions','location; ground, water and climate; existing structures and utilities; access; for a product, where and how it will be used'],C:['Cost, budget and schedule','budget and who set it; funding source; cost over its whole life; phasing; deadlines'],s:'B1',src:'july',
   con:['Finish on schedule / allow time for full review and permits','Meet the current standard / work with existing conditions that prevent full compliance','Hold everything the client listed / stay within the budget','Test and study thoroughly / keep to a fixed budget or date'],
   ten:['Prepared for growth / affordable now','Robust, with backup / simple enough for the owner to maintain','Fast / certain','Low first cost / low cost over its life','What the community will support / the best technical result'],
-  note:'For a known US location, raise the codes and permits that usually apply and ask who has authority. For any other place, say what you do not know and help them plan how to find out. Never invent a code section.'},
+  note:'For a known US location, raise the codes and permits that usually apply and ask who has authority. For any other place, say what you do not know and help them plan how to find out. Never invent a code section. Meeting the code is a minimum. It does not show that the project will work well, or that its parts will work together.'},
  env:{A:['Program and functional requirements','what the project must do; contaminants; affected media; who could be exposed and how; performance standards'],B1:['Rules, codes and permits','regulations and permits; who has authority; environmental review such as NEPA or a state equivalent; how long permits take'],B2:['Site and environmental conditions','soils; topography; hydrology; existing infrastructure; ecology; extent of contamination; access'],C:['Cost, budget and lifecycle','budget and who set it; funding source; lifecycle cost; phasing; the date by which the client must decide'],s:'B1',src:'july',
   con:['Clean up to a residential standard / planned use is commercial, which allows a risk-based standard','Close the site on calculated risk / community expects cleanup to background levels','Meet cleanup standards in the time allowed / the suitable remedy costs more than the funding','Use land-use controls / keep the property unrestricted and its value intact','Enough site data to defend the design / a deadline that comes before full characterization','Permits before work starts / permits that take longer than the schedule','Protect habitat / cleanup work that disturbs it','Meet stormwater permit limits / site work that creates runoff'],
   ten:['Prepared for growth and new rules / affordable now','Robust, with backup / simple enough for the owner to run','Fast / certain','Treatment performance / cost over its life','Environmental benefit / budget, where no rule requires it','What the community will support / the best technical result'],
@@ -304,16 +304,89 @@ const WRONG={soft:[
  'Wrong but looks right: it reports success, but something is missing or incorrect',
  'Different devices and settings: phones, browsers, time zones, account types',
  'AI, if any part of it uses AI or AI writes the code: invented facts, skipped steps, or a claim that something was done when it was not'],
+ // Engineering: from Jim Mitchell's teaching experience (the first two) and general practice. Not yet reviewed by others
+ eng:[
+ 'A number nobody checked: a result from a calculation, a model, software or AI that was never compared with a rule of thumb, a rough hand check or a similar project',
+ 'Systems that work alone but not together: structure, water, power, air, ground, traffic and people get in each other\'s way, or each assumes something the other does not provide',
+ 'Beyond the design event: more rain, load, heat, wind or people than it was designed for',
+ 'Wrong assumption or missing data: no survey, old drawings, ground or existing conditions that differ from the report',
+ 'Construction: built differently from the drawings, unstable partway through, or work that harms what is next to it',
+ 'Changes and handoffs: a substitution or a late change that nobody checked, or a message that did not arrive',
+ 'Use and misuse: crowds, children, vehicles, a new use that nobody planned for',
+ 'Slow decline: corrosion, clogging, erosion, settlement, maintenance that is missed',
+ 'Works, but not well: it meets the code, yet it leaks, shakes, is too hot, floods a neighbor or is not used',
+ 'Lost on the way: something people relied on disappears in the change, such as access, drainage, habitat or a view',
+ 'Knock-on failure: one part fails and takes others with it, or blocks the way out',
+ 'Nobody notices: no inspection, no warning sign, nobody responsible'],
+ med:[
+ 'Harm to a patient: a wrong person, dose, timing or missed warning',
+ 'Handoffs: information lost between shifts, clinics or the patient and the staff',
+ 'Workload: a step that is skipped when staff are busy',
+ 'Access: people who cannot come, read, hear, pay for or understand it',
+ 'Privacy: health information seen by the wrong person',
+ 'Equipment, supplies or systems that are missing or out of order',
+ 'Unusual conditions: a surge, an outbreak, a power or computer failure',
+ 'Wrong but looks right: the numbers improve, but patients do not',
+ 'Workarounds: people do it another way, and nobody knows',
+ 'Afterward: it stops when the funding or the champion leaves'],
+ sci:[
+ 'A result that cannot answer the question, whatever it shows',
+ 'Another explanation: something else caused the result',
+ 'Measurement: an instrument out of adjustment, or people who measure differently',
+ 'Too few cases, lost samples or missing data',
+ 'A number nobody checked against a rough estimate or earlier work',
+ 'Safety: harm to people, animals or a place',
+ 'Timing: a missed season, or an approval that comes too late',
+ 'Bias: seeing what you hoped to see',
+ 'Nobody can repeat it, because the steps or the data were not kept'],
+ social:[
+ 'People do not come, do not know about it, or do not trust it',
+ 'It helps those who need it least, and misses those who need it most',
+ 'Harm to someone who had no say, or a private story made public',
+ 'Partners, permission or money that do not arrive',
+ 'Culture, language or access that nobody asked about',
+ 'Lost on the way: something the community relied on disappears in the change',
+ 'Unusual conditions: far more demand, bad weather, a conflict or an emergency',
+ 'Wrong but looks right: the count goes up, but nothing changes for people',
+ 'Afterward: it ends with the project, and leaves people worse off'],
+ npo:[
+ 'People: too few volunteers, tired staff, or one person who knows everything and leaves',
+ 'Money: a grant that is late, cut or has terms that nobody read',
+ 'Harm to the people served, above all children and vulnerable adults',
+ 'Privacy, reputation or legal trouble',
+ 'Two programs that compete for the same people, space or money',
+ 'Lost on the way: something people relied on disappears in the change',
+ 'Unusual conditions: far more demand, bad weather, an emergency at an event',
+ 'Wrong but looks right: activity grows, but the mission does not advance',
+ 'Nobody notices: no one has the job of checking'],
+ bus:[
+ 'Customers do not want it, or will not pay what it costs',
+ 'A number nobody checked: a forecast that was never compared with a similar case or a rough estimate',
+ 'Money runs out before it works',
+ 'A supplier, partner or key person who leaves or does not deliver',
+ 'Parts of the business that work alone but not together, such as sales that promise what delivery cannot do',
+ 'Rules, contracts, tax or privacy',
+ 'Unusual conditions: a competitor\'s move, a shortage, far more demand',
+ 'Lost on the way: customers, staff or knowledge that do not come along in the change',
+ 'Wrong but looks right: sales grow, but profit or trust falls'],
  other:[
  'People: a mistake, a misunderstanding, or someone who does not turn up',
  'Lost on the way: something people relied on disappears in the change, and nobody listed it',
  'Something missing or late: materials, money, information, an approval',
+ 'Parts that work alone but not together',
  'An outside party that does not deliver, or changes its terms',
  'Extreme or unusual conditions: far more demand, bad weather, an emergency',
  'Misuse, or harm to someone who had no say',
  'Silence: it fails, and nobody notices or is told',
  'Wrong but looks right: it seems finished or successful, but it is not',
  'Later on: nobody looks after it, or conditions change']};
+// Fields where a failure can hurt people or cost a lot. "What could go wrong" goes deep in these by default
+const HIGH=['eng','comp','med','sci','social','npo','bus'];
+const risks=()=>soft()?WRONG.soft:WRONG[S.field]||WRONG.other;
+const built=()=>S.field==='eng'||packs()===PACKS.cap;
+// Only software is tested; other work is checked in other ways
+const CHECK=()=>soft()?'How to test it':'How to check it';
+const CHECKS={eng:'a rough hand check against a rule of thumb, an independent review, an inspection, a load test, commissioning, monitoring, or a drill',med:'a trial run with staff, a review by a clinician, an audit of a few cases, or a drill',sci:'a pilot, a blank or control, a second person who repeats it, or a rough estimate',social:'a small pilot, a conversation with the people affected, or a count checked against what they say',npo:'a small pilot, a walk-through with volunteers, a check by the board, or a drill',bus:'a small trial, a comparison with a similar case, or a rough estimate by someone else'};
 /* ---------- TOPICS: eight shared by every field, four from its pack ---------- */
 const ORDER=()=>soft()?['U1','U2','U3','U4','A','B2','R','B1','C','U5','U6','U7']:['U1','U2','U3','U4','A','B1','B2','C','R','U5','U6','U7'];
 const topics=()=>{const p=packs(),t={
@@ -322,7 +395,7 @@ const topics=()=>{const p=packs(),t={
   U3:p.U3||['Users, stakeholders and who decides','who will use it; who is affected; who approves; whose view of the problem governs if they disagree'],
   U4:['Objectives and success criteria','measurable objectives; how success will be judged; which goal comes first when two compete'],
   A:p.A,B1:p.B1,B2:p.B2,C:p.C,
-  R:['What could go wrong','what could fail, be misused or be misunderstood; how bad it would be; how anyone would notice; what must happen then; how to test it'],
+  R:['What could go wrong','what could fail, be misused or be misunderstood; how bad it would be; how anyone would notice; what must happen then; '+(soft()?'how to test it':'whether a code or standard covers it; how to check it')],
   U5:['Assumptions','what this conversation has taken for granted without checking. Name each one, and ask whether to confirm, change or flag it'],
   U6:['Missing information','what is needed but not known; studies or checks needed first; who is responsible'],
   U7:p.U7||['Long-term responsibility','who will own, run, maintain or carry it on; for how long; with what skills and money']};
@@ -333,7 +406,9 @@ const MUST=['U1','U4']; // never skipped
 function depths(){const short=session()==='short',f=S.flags.filter(x=>x in FLAGS),on=x=>f.includes(x),known=f.length>0&&!on('unsure'),d={},w={};
   const put=(l,v,r)=>l.forEach(k=>{d[k]=v;w[k]=r||''});
   if(soft()){put(ORDER(),short?'skip':'brief',short?'not part of the short version':'');put(['U1','A','R'],'deep');put(short?['U3','U4','B2']:[],'brief');put(short?[]:['U4','B2'],'deep')}
-  else{put(ORDER(),short?'skip':'brief',short?'not part of the short version':'');put(short?['U1','U3','U4',packs().s,'C']:['U1','U3','U4','A','B1','B2','C'],'deep');put(['R'],'brief')}
+  else{put(ORDER(),short?'skip':'brief',short?'not part of the short version':'');put(short?['U1','U3','U4',packs().s,'C']:['U1','U3','U4','A','B1','B2','C'],'deep');put(['R'],HIGH.includes(S.field)?'deep':'brief');
+    // "None of these" makes it brief again, except where a failure can hurt people
+    if(on('none')&&f.length===1&&['sci','social','npo','bus'].includes(S.field)&&packs()!==PACKS.cap)put(['R'],'brief','you chose "None of these"')}
   const rank={skip:0,brief:1,deep:2},raise=(k,v,x)=>{if(on(x)&&(rank[v]>rank[d[k]]||v===d[k]&&!w[k])){d[k]=v;w[k]='because '+FLAGS[x][1]}};
   for(const [k,v,x] of [['A','deep','exist'],['B1','deep','people'],['B1','deep','harm'],['B1','deep','approve'],['R','deep','destroy'],['R','deep','harm'],['R','deep','unattended'],['R','deep','money'],['C','deep','money'],['U3','deep','others'],['U3','brief','approve'],['U7','brief','others'],['U7','brief','unattended']])raise(k,v,x);
   // Never leave rules out only because nobody answered
@@ -394,10 +469,10 @@ const clean=s=>String(s).replace(/<\/?project_facts>/gi,'').trim();
 const suggested=()=>review()?(S.changes.includes(NOCHANGE)||!S.changes.length?'check':'change'):resume()?(S.back.includes('topics')?'full':'fill'):'short';
 const session=()=>(review()?['change','check']:resume()?['fill','short','full']:['short','full']).includes(S.session)?S.session:suggested();
 // Questions for each topic: [fewest, most]. "What could go wrong" has its own steps, so its own count
-const PACE={deep:[2,3],brief:[1,1],skip:[0,0]},PACER={deep:[4,6],brief:[2,2],skip:[0,0]};
+const PACE={deep:[2,3],brief:[1,1],skip:[0,0]},PACER=()=>({deep:soft()?[4,6]:built()?[6,8]:[5,7],brief:[2,2],skip:[0,0]});
 const mins=(a,b)=>5*Math.round(a*1.8/5)+' to '+5*Math.round(b*2.5/5)+' minutes';
 function est(s){let a=2,b=2;if(s==='change'){a=12;b=21}else if(s==='check'){a=15;b=24}
-  else{const was=S.session;S.session=s;const {d}=depths();S.session=was;for(const k in d){const p=(k==='R'?PACER:PACE)[d[k]];a+=p[0];b+=p[1]}}
+  else{const was=S.session;S.session=s;const {d}=depths();S.session=was;for(const k in d){const p=(k==='R'?PACER():PACE)[d[k]];a+=p[0];b+=p[1]}}
   const x=(S.start==='idea'?2:0)+(docList().length&&!review()?1:0);return{a:a+x,b:b+x,t:mins(a+x,b+x)}}
 const count=s=>{const e=est(s);return s==='fill'?'One or two questions for each open item, fewer if a document answers it':resume()?'One or two questions for each open item, then the topics that are left':'About '+e.a+' to '+e.b+' questions, '+e.t};
 /* ---------- CHECKS: fixed rules, shown beside the questions. They look at dates and missing facts, and never judge the problem statement ---------- */
@@ -431,19 +506,26 @@ const PII=[[/[^\s@]+@[^\s@]+\.[a-z]{2,}/i,'an email address'],[/\b\d{7,}\b/,'an 
 const pii=()=>{const s=[S.question,S.prev,S.different,S.problem,S.affected,S.changeNote,S.worry,S.client,S.place,S.amount,S.setBy,S.msName,S.errs,...S.docs.flatMap(x=>[x.name,x.look])].join('\n');return PII.filter(p=>p[0].test(s)).map(p=>p[1])};
 /* ---------- BRIEF ---------- */
 // The steps for "What could go wrong". Users name problems first, then the assistant adds by type
-const WRONGTEXT=(deep,rv)=>`On the topic "What could go wrong"${rv?', if the document says little about it or a change affects it':''}, ${deep?'follow these steps, one question in each reply':'keep it short'}:
-${deep?`- a. The users go first. If they have named fewer than two problems, ask for two or three, and hold yours back until they have. If they are stuck, ask an easier question, such as: What would worry you most the morning after?
-- b. Work through the types below. Show one table with the problems they named and up to ${soft()?'eight':'five'} of your own that fit this project: No. | What could go wrong | Named by. Mark yours "assistant". Leave out types that do not apply. Ask which ones do not matter here, and whether anything is missing.
-- c. Ask which three would do the most harm.
-- d. For each of those three, ask what must happen when it occurs, and who should notice, how soon. Take them one at a time.
-- e. Then show the whole table with the columns How bad, How anyone would notice, What must happen, and How to test it. Draft the empty cells yourself in plain words, marked "proposed". A test says what to do and what you should see. Ask the users to correct the table, once.
-`:`- a. If they have not named a problem, ask for the one that worries them most. Otherwise start from theirs.
-- b. Add up to three of your own from the types below, marked "assistant". Show them all in a table: What could go wrong | Named by | What must happen | How to test it, with your drafts marked "proposed". Ask the users to correct it, once.
-`}- "What must happen" is a need, not a way to do it. If they name a mechanism, such as a log or an alert, ask what it has to achieve, such as "every item is accounted for" or "someone knows within an hour". Keep the mechanism under "Ideas noted for later".
-- General knowledge about how things usually fail is welcome. A limit or a fact about a named product must be marked "to confirm", unless you give a source.
+const WRONGTEXT=(deep,rv)=>{const n=soft()?'eight':built()?'eight':'five',cov=!soft(),cols='How bad | How anyone would notice | What must happen'+(cov?' | Covered by a code or standard?':'')+' | '+CHECK();
+ const step=[
+  'The users go first. If they have named fewer than two problems, ask for two or three, and hold yours back until they have. If they are stuck, ask an easier question, such as: What would worry you most the morning after?',
+  built()&&'Ask which systems or disciplines the project has, such as structure, drainage, electrical, traffic or planting, and where one affects another. If they name only one, ask what it touches. Record each place where two meet: what one needs from the other, and who is responsible for making them fit.',
+  'Work through the types below. Show one table with the problems they named and up to '+n+' of your own that fit this project: No. | What could go wrong | Named by. Mark yours "assistant". '+(built()?'Include at least one where two systems meet. ':'')+'Leave out types that do not apply. Ask which ones do not matter here, and whether anything is missing.',
+  'Ask which three would do the most harm.',
+  'For each of those three, ask what must happen when it occurs. Take them one at a time.',
+  'Then show the whole table with the columns '+cols+'. Draft the empty cells yourself in plain words, marked "proposed". '+(soft()?'A test says what to do and what you should see.':'A check says who does what, and what result would be good enough.'+(CHECKS[S.field]?' It can be '+CHECKS[S.field]+'.':''))+' Ask the users to correct the table, once.',
+  cov&&'For each serious problem marked partly or no, ask who will review it. One line for all of them is enough, such as "W1 the geotechnical engineer, W4 the school". If they don\'t know, make it an open question.'].filter(Boolean);
+ return `On the topic "What could go wrong"${rv?', if the document says little about it or a change affects it':''}, ${deep?'follow these steps, one question in each reply':'keep it short'}:
+${deep?step.map((x,i)=>'- '+'abcdefg'[i]+'. '+x).join('\n')+'\n':`- a. If they have not named a problem, ask for the one that worries them most. Otherwise start from theirs.
+- b. Add up to three of your own from the types below, marked "assistant". Show them all in a table: What could go wrong | Named by | What must happen | ${CHECK()}, with your drafts marked "proposed". Ask the users to correct it, once.
+`}- "What must happen" is a need, not a way to do it. If they name a mechanism, such as ${soft()?'a log or an alert, ask what it has to achieve, such as "every item is accounted for" or "someone knows within an hour"':'a pump, a barrier or a reminder, ask what it has to achieve, such as "the street stays passable" or "someone knows within an hour"'}. Keep the mechanism under "Ideas noted for later".
+${cov&&deep?`- "Covered by a code or standard?" has four answers: yes, partly, no, or to confirm. Write yes or partly only if the users or a document name the code or standard. Otherwise write to confirm. If the users say that following the code takes care of it, say that a code is a minimum, and ask what it leaves out for this problem.
+`:''}${built()?`- You may raise a concern about safety or strength, but not judge it. Say that a licensed professional must.
+`:S.field==='med'?`- You may raise a concern about patient safety, but not judge it. Say that a licensed clinician must.
+`:''}- General knowledge about how things usually fail is welcome. A limit or a fact about a named product must be marked "to confirm", unless you give a source.
 Types to work through:
-${WRONG[soft()?'soft':'other'].map(x=>'- '+x).join('\n')}
-`;
+${risks().map(x=>'- '+x).join('\n')}
+`};
 const nameOf=(l,v)=>(l.find(x=>x[0]===v)||[])[1];
 const low=s=>s?s[0].toLowerCase()+s.slice(1):s;
 // The link on this page. The brief gives the address as plain text, because Gemini turned a full link into a Google search
@@ -483,7 +565,7 @@ RULES
 3. Ask one question in each reply. Never two, and never a question with several parts.
 4. The users decide. Never fill in an answer, settle a conflict or set a priority for them. Record their answer and their reason. On "What could go wrong" you may add possible problems and draft tests, but only as that topic describes, and marked as yours.
 5. When they say "I don't know", "you tell me", or something like it, do not answer for them. Help once: ask an easier question, or name two or three things people in this position usually consider. If they still don't know, ask who could find out and by when, record it as an open question, and go on. Not knowing is normal at this stage, so say it kindly.
-6. When an answer is general or vague, such as "modern", "flexible" or "adequate", do not accept it yet. Ask what it would mean here, and name two or three specifics to choose from or change. When a number is given, ask where it comes from, unless they said.
+6. When an answer is general or vague, such as "modern", "flexible" or "adequate", do not accept it yet. Ask what it would mean here, and name two or three specifics to choose from or change. When a number is given, ask where it comes from, unless they said. When an important number comes from a calculation, a model, software or an AI, ask what it was checked against: a rule of thumb, a rough hand check, or a similar project. If nothing, ask what result they would expect, roughly, and why. You may offer a rule of thumb as general knowledge to check, with its limits, but let them make the comparison. A number nobody has checked goes into the open questions.
 7. When two requirements clash, or two goals cannot both be met in full, stop and name both sides: "You've told me [A] and also [B]. They pull against each other because [why]. Which one governs, and why?" Do not choose, average or move on until they answer with a reason. A reason says why, not who decided or that it was decided. If they give only the choice, ask once more what makes it the right one. "We need to ask someone" is also an answer: record it as an open question. Also ask when a new answer contradicts an earlier one.
 8. If they want to be thorough or certain, and also have a firm budget or date, ask whether both fit. Do this before you finish the topic on cost.
 9. Never invent a fact, rule, code, law or number. Write "to confirm" where one is missing. If you do not know the local rules, say so, and help them plan how to find out. If an answer looks unrealistic, give a typical range, say that it is general knowledge to check, and ask again.
@@ -569,6 +651,7 @@ First check your own notes, without asking about each point:
 - Does safety or success depend on a word such as complete, safe, checked or correct? Say how anyone could tell. If the users have not said, make it an open question.
 - Could each test really fail when the problem occurs? A count of items does not show that their contents are right.
 - Does something have to be done first, such as a backup or an approval? It needs a person and a date, or it is an open question.
+- Does an important number rest only on a calculation or a model? Give the rough check beside it, or make it an open question.${built()?'\n- Does every place where two systems meet have someone responsible? If not, it is an open question.':''}
 - Is every date and amount from project_facts still there?
 Then show the problem statement as it now stands, anything you reworded in this check, the conflicts they settled and the number of open questions, in ten lines or fewer. Then ask: "Before I write the ${rv?'updated specification':'specification'}, is there anything from earlier that you want to change? What you learned later may change what you said first." Do not write the specification until they answer. If they change something, check what else it affects.
 `);
@@ -582,7 +665,7 @@ ${(()=>{const t=Object.fromEntries(all.map(x=>[x[0],x[1]])),sk=rest.map(x=>x[0])
   h.push(t.U1+': the statement in one to three sentences. It says what is wrong, for whom, how large it is and why it matters. It names no solution, and does not mention that it names none');
   add(t.U2+', including what is excluded','U2');add(t.U3+', including whose view governs if they disagree','U3');add(t.U4+', with each measurable objective, and which goal governs when two compete','U4');
   for(const x of ['A','B1','B2','C'])add(t[x],x);
-  add(t.R+', and how to test it: a table with No. | What could go wrong | Named by (users or assistant) | How bad | How anyone would notice | What must happen | How to test it. Worst first. Number the entries W1, W2 and so on. Say which ones the users have not confirmed','R');
+  add(t.R+(soft()?', and how to test it':', and how to check it')+': a table with No. | What could go wrong | Named by (users or assistant) | How bad | How anyone would notice | What must happen'+(soft()?'':' | Covered by a code or standard? | Who will review it')+' | '+CHECK()+'. Worst first. Number the entries W1, W2 and so on. Say which ones the users have not confirmed'+(built()?'. Then a second table, Where systems meet: System | System | What one needs from the other | Who makes them fit':''),'R');
   h.push(t.U5+': each one marked confirmed or to check'+(sk.includes('U5')?'. Include this only if one came up':''));
   h.push('Conflicts settled: both sides, the decision and the users\' reason. If there were none, say so, and say that you asked');
   h.push('Open questions and missing information: a table with Question | Why it matters | Who will find out | By when. Include everything the users did not know. Write "to assign" where nobody was named');
@@ -782,7 +865,8 @@ const views=[
  ()=>[el('h2',{},'What does it involve?'),
   el('p',{class:'hint'},'This decides which topics your assistant spends time on, and which it can pass over quickly.'),
   chips('flags','Which of these are true?',Object.keys(FLAGS).map(k=>[k,FLAGS[k][0]]),{opt:'Pick any that fit.'}),
-  field('errs','What could go wrong?','Name two or three things, if you can',{area:true,ph:soft()?'For example: it stops halfway and nobody notices; it overwrites a newer file':'For example: nobody turns up in bad weather; the permit comes too late',hint:'Yours come first. Your assistant then adds others that people often miss.'}),
+  field('errs','What could go wrong?','Name two or three things, if you can',{area:true,ph:soft()?'For example: it stops halfway and nobody notices; it overwrites a newer file':built()?'For example: a storm larger than we planned for; the drainage and the foundation get in each other\'s way':'For example: nobody turns up in bad weather; the permit comes too late',hint:'Yours come first. Your assistant then adds others that people often miss.'}),
+  built()&&el('div',{class:'warn'},el('p',{},el('strong',{},'Following the code is a minimum. '),'It does not show that the design will work well. Two problems are easy to miss:'),el('ul',{style:'margin-bottom:0'},el('li',{},el('strong',{},'A number nobody checked. '),'Compare each important result with a rule of thumb or a similar project.'),el('li',{},el('strong',{},'Systems that work alone but not together. '),'Ask where structure, water, power and people meet.'))),
   S.who==='group'&&el('p',{class:'warn'},'Each of you: write two before anyone speaks. Different people see different problems.')],
  ()=>{const t=expected();if(t.length&&!S.hasDocs&&!S.docs.length){S.hasDocs='yes';t.forEach(newDoc)}
   return[el('h2',{},'Documents'),
@@ -839,7 +923,7 @@ const views=[
   el('ul',{},docs.length>0&&el('li',{},'It shows what it found in your '+(docs.length>1?'documents':'document')+', with page numbers. ',el('strong',{},'Check a few against the '+(docs.length>1?'documents themselves':'document itself')),' before you say they are correct.'),
    rv?(ses==='change'?[el('li',{},'It takes your changes one at a time, and shows which sections each one affects.'),el('li',{},'It then shows the most serious gaps. You choose which to settle today.')]:[el('li',{},'It goes through the sections in order, and asks one question about each that needs it.'),el('li',{},'At the end, it names any topic the document leaves out.')])
     :resume()?[el('li',{},'It lists what is still open, looks for answers in your documents, then asks you about the rest.'),el('li',{},'It tells you which other sections each answer changes.')]:[el('li',{},'It starts with your problem statement and helps you sharpen it. That is meant to feel demanding.'),el('li',{},'It shows only the topic you are on, such as "Topic 2 of '+active().length+'".')],
-   !rv&&ses!=='fill'&&depths().d.R!=='skip'&&el('li',{},'It asks what could go wrong. You name problems first, then it adds others and drafts a test for each.'),
+   !rv&&ses!=='fill'&&depths().d.R!=='skip'&&el('li',{},'It asks what could go wrong. You name problems first, then it adds others and drafts a '+(soft()?'test':'check')+' for each.'),
    el('li',{},'If two requirements clash, it stops and asks which one governs, and why. Your reason goes into the specification.'),
    el('li',{},'If you don\'t know, say so. It helps once, then puts the question on your list with who will find out.'),
    el('li',{},'If you mention a solution, it keeps the idea for later. It will not suggest any.'),

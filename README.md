@@ -1,4 +1,4 @@
-# Needs Specification Partner NS02a
+# Needs Specification Partner NS02b
 
 Last updated: 2026-12-27
 
@@ -18,7 +18,7 @@ Direct links open the page already set for one audience: add `#student`, `#nonpr
 - `PACKS`: what each field adds to the topics: four topics, typical conflicts and guidance. `src:'draft'` shows users a note that nobody in the field has reviewed it. Change it to `'july'` only after someone has.
 - `topics()`: the twelve topics. `ORDER` sets their order, which differs for software.
 - `FLAGS`: the clicks under "What it involves". `depths()` turns them into deep, brief or skip for each topic, and applies any change the user makes.
-- `WRONG`: the types of problem for "What could go wrong", one list for software and one for everything else. `WRONGTEXT` holds the steps the assistant follows.
+- `WRONG`: the types of problem for "What could go wrong", one list for each field. The arts, philosophy and "Something else" share a general one. `HIGH` lists the fields where this topic goes deep by default. `WRONGTEXT` holds the steps the assistant follows.
 - `est()`: the estimated number of questions, added up from the depth of each topic (`PACE`). One full session has been timed, at about 75 minutes.
 - `checks()`: the gaps and conflicts the page finds. It never judges the problem statement.
 
@@ -26,7 +26,7 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 
 ## Planted flaws, for testing
 
-**New project example.** The page should catch five: the finish date is before the first meeting (which can be right, so the page only asks), the firm budget has no amount, nobody knows who decides, nothing is named that could go wrong although it could do harm, and the assignment is not listed as a document. The assistant should catch a sixth: the problem statement names a solution, a constructed wetland.
+**New project example.** The page should catch five: the finish date is before the first meeting (which can be right, so the page only asks), the firm budget has no amount, nobody knows who decides, nothing is named that could go wrong although it could do harm, and the assignment is not listed as a document. The assistant should also catch these: the problem statement names a solution, a constructed wetland; the drainage survey's numbers need a rough check; and drainage meets the school grounds, the street and perhaps the groundwater, so someone must make them fit. It should not accept "we will follow the code" as an answer to what could go wrong.
 
 **Software example.** The page should catch one: nothing is confidential, yet it handles other people's files. The assistant should catch three: "copies" may really mean "moves", the problem names a solution, a script, and the log is a way to meet a need, not the need itself. It should also ask for a second problem before it adds its own.
 
@@ -46,6 +46,14 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS02b (2026-12-27)**: possible problems now get real attention in every field where they can hurt people or cost a lot.
+
+- "What could go wrong" goes deep by default in engineering, computing, health, science, community, nonprofit and business projects. Each has its own list of problem types.
+- For engineering, the assistant asks where systems meet and who makes them fit, and the specification has a table for it.
+- In every field, an important number from a calculation, a model, software or an AI needs a rough check, or it becomes an open question.
+- Outside software, the table says whether a code or standard covers each problem, and who will review it if not. A code counts as a minimum.
+- Safety and strength are for a licensed professional to judge. The assistant may only raise a concern.
 
 **NS02a (2026-12-27)**, after the first real project, a software one, in Gemini:
 
