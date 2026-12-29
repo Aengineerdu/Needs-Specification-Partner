@@ -1,4 +1,4 @@
-# Needs Specification Partner NS02d
+# Needs Specification Partner NS02e
 
 Last updated: 2026-12-29
 
@@ -46,6 +46,8 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS02e (2026-12-29)**: the feedback request in the AI chat has a link to click, with the plain address under it in case the link opens a search page.
 
 **NS02d (2026-12-29)**: the feedback request in the AI chat now stands apart at the end of the final reply, with a heading and bold text.
 
