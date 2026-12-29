@@ -149,7 +149,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'NS02e',date:'2026-12-29'};
+const VERSION={name:'NS02f',date:'2026-12-29'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -817,7 +817,8 @@ const expected=()=>review()?['spec']:S.start==='assign'?['req']:resume()?[!S.pre
 const think=()=>el('div',{class:'intro'},
  el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? What you leave with'),
   el('ul',{},el('li',{},'The problem in clear words, without a solution hidden in it'),el('li',{},'Objectives you can measure'),el('li',{},'Requirements that clash, and how you settled them'),el('li',{},'A list of open questions, with who will find out and by when')),
-  el('button',{type:'button',class:'btn',id:'example3',onclick:()=>loadExample('new')},'See a filled-in example')),
+  el('button',{type:'button',class:'btn',id:'example3',onclick:()=>loadExample('new')},'See a filled-in example'),
+  el('p',{style:'margin:10px 0 0'},el('a',{href:'https://www.youtube.com/watch?v=RYF11G_zzsg',target:'_blank',rel:'noopener noreferrer'},'See it used (4:41)'),' on YouTube')),
  el('section',{class:'think','aria-labelledby':'thinkh'},el('h2',{id:'thinkh'},'This tool will ask you to think'),
   el('p',{},'It asks questions. It does not suggest solutions or answer for you, but "not sure" is always a good answer. Expect about 10 minutes on this page. Then, in your AI chat, a short session usually takes 13 to 20 questions, and a full one 20 to 35.'),
   el('p',{},el('strong',{},'The first version is usually a draft. '),'It ends with a list of what you still have to find out. You can stop there, or come back with the answers and complete it.')));
