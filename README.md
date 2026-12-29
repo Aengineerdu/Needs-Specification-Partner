@@ -1,6 +1,6 @@
-# Needs Specification Partner NS02b
+# Needs Specification Partner NS02c
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 A web page that gathers the known facts about a project, in any field, and writes a brief for any AI assistant. The assistant then asks one question at a time and writes a needs specification, or reviews and updates one that already exists. It never suggests solutions. No AI runs on the page, and nothing a user types is sent anywhere.
 
@@ -46,6 +46,8 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS02c (2026-12-29)**: feedback links in the footer and the last step, a line in the brief so that the AI chat shows the link with the final result, and an email address for problems. The links open short pages on AI Partners Home, which lead to one Google Form.
 
 **NS02b (2026-12-27)**: possible problems now get real attention in every field where they can hurt people or cost a lot.
 
