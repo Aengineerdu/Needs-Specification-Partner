@@ -149,7 +149,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'NS02c',date:'2026-12-29'};
+const VERSION={name:'NS02d',date:'2026-12-29'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -692,9 +692,14 @@ ${(()=>{const R=T.some(x=>x[0]==='R'),o=[['look','LOOK FOR AN EXISTING TOOL'+(so
   ['test','TEST SOMETHING YOU ALREADY HAVE. I will turn this specification into a test checklist for a tool, a script or a plan that you have found or built.'],
   ['stop','STOP HERE. Use it as it is. If you share it, say that it is a draft and point to the open questions.']];
   return (soft()?o:[o[4],o[1],o[0],o[2],o[3]]).map(([,t],i)=>'ABCDE'[i]+'. '+t).join('\n')})()}
-Optional: how did the Needs Specification Partner work for you? Give feedback in about a minute: aengineerdu.github.io/AI-Partners-Home/feedback/ns
-${soft()?'Before anyone builds anything, shall I look for an existing tool? Reply yes, or a letter.':'Which one? Reply with a letter.'}"
-Show the line that starts with "Optional: how did" once in this chat, exactly as written. Never ask for ratings here, and never fill in the feedback form for the users. Leave it out of later versions of the specification.
+${soft()?'Before anyone builds anything, shall I look for an existing tool? Reply yes, or a letter.':'Which one? Reply with a letter.'}
+
+---
+### How did the Needs Specification Partner work for you?
+**Please tell us. It takes about a minute, and you don't need to sign in:**
+
+**aengineerdu.github.io/AI-Partners-Home/feedback/ns**"
+The last part of that text, from the horizontal line to the address, is the feedback request. Show it once in this chat, as the last thing in that reply, exactly as written. Keep the line above it, its large heading, its bold text and its blank lines, so that it stands apart from the list. Do not put it in the specification. Never ask for ratings here, and never fill in the feedback form for the users. Leave it out of later versions of the specification.
 Fill in the brackets. If the specification is complete, leave out COMPLETE IT and the last sentence of GO ON TO SOLUTIONS, and letter the rest again.
 
 LOOKING FOR AN EXISTING TOOL
