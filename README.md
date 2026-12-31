@@ -1,6 +1,6 @@
-# Needs Specification Partner NS02f
+# Needs Specification Partner NS02g
 
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 
 A web page that gathers the known facts about a project, in any field, and writes a brief for any AI assistant. The assistant then asks one question at a time and writes a needs specification, or reviews and updates one that already exists. It never suggests solutions. No AI runs on the page, and nothing a user types is sent anywhere.
 
@@ -46,6 +46,8 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS02g (2026-12-31)**: links, on the first screen and in the footer, to the guide to the AI Partners, a website drawn from a Gemini Notebook. They go through a short page on AI Partners Home.
 
 **NS02f (2026-12-29)**: a link on the first screen to a 4:41 video of the page in use, on YouTube.
 
