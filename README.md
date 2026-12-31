@@ -1,4 +1,4 @@
-# Needs Specification Partner NS02g
+# Needs Specification Partner NS02h
 
 Last updated: 2026-12-31
 
@@ -46,6 +46,8 @@ To update the version, change `VERSION` at the top of the script. The page, the 
 10. The principal has changed since it was written.
 
 ## What changed
+
+**NS02h (2026-12-31)**: the guide link on the first screen has a book symbol and larger type.
 
 **NS02g (2026-12-31)**: links, on the first screen and in the footer, to the guide to the AI Partners, a website drawn from a Gemini Notebook. They go through a short page on AI Partners Home.
 

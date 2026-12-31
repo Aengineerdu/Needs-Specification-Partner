@@ -97,6 +97,7 @@ footer li{overflow-wrap:anywhere}
 .fix .note{grid-column:1/-1}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr);gap:24px}aside{position:static;max-height:none}.task{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 0}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:minmax(0,1fr);gap:18px}}
+.intro .read:last-child{margin-top:14px}.read{display:flex;gap:12px;align-items:center;line-height:1.3;margin:12px 0 0}.read svg{flex:none;width:38px;height:38px;fill:none;stroke:#C96A3F;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.read b{display:block;font-size:20px}
 @media(max-width:560px){.ways{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--soft);padding-bottom:10px}.step>:first-child,.acts,.kind,.step .tag.end{grid-column:1/-1}.get li{grid-template-columns:minmax(0,1fr);gap:4px}.lat,.lat.aw{grid-template-columns:repeat(2,minmax(0,1fr))}.lat>:first-child{grid-column:1/-1}.topics{gap:8px}.topics button{padding:14px 12px}.topics span{display:none}.topics b{font-size:16px}figure{padding:18px 16px}.fix{grid-template-columns:minmax(0,1fr)}.steps button{padding:6px}}
 @media print{header,.steps,.nav,footer{display:none}}
 .grow p{margin:0 0 14px;font-size:18px;line-height:1.4}.grow p b{display:block;font-size:15px;color:#4f5b66;margin-bottom:3px}.grow .was{border:2px dashed #b9c6d1;border-radius:8px;padding:12px 16px}.grow .now{background:#edf1f5;border-radius:8px;padding:14px 16px;font-size:20px}.grow .now b{color:#A8542B}.grow ul{list-style:none;padding:0;margin:0}.grow li{padding-left:24px;position:relative;font-size:16px}.grow li::before{content:"✓";position:absolute;left:2px;color:#A8542B;font-weight:bold}
@@ -149,7 +150,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'NS02g',date:'2026-12-31'};
+const VERSION={name:'NS02h',date:'2026-12-31'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -813,13 +814,15 @@ const yesNo=(k,on)=>el('div',{class:'chips',role:'group','aria-labelledby':'q-'+
 const opener=(id,next)=>el('input',{type:'file',id,accept:'.json,application/json',onchange:e=>openFile(e,next),style:'max-width:360px;display:block;margin-top:6px'});
 // Documents the page lists by itself, because the starting point calls for them
 const expected=()=>review()?['spec']:S.start==='assign'?['req']:resume()?[!S.prev.trim()&&'interim',['docs','both'].includes(S.how)&&'found'].filter(Boolean):[];
+// The link to the guide. Its address is set in the guide folder of AI Partners Home
+const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
 // Said once at the start, before any question, so that the effort is no surprise
 const think=()=>el('div',{class:'intro'},
  el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? What you leave with'),
   el('ul',{},el('li',{},'The problem in clear words, without a solution hidden in it'),el('li',{},'Objectives you can measure'),el('li',{},'Requirements that clash, and how you settled them'),el('li',{},'A list of open questions, with who will find out and by when')),
   el('button',{type:'button',class:'btn',id:'example3',onclick:()=>loadExample('new')},'See a filled-in example'),
   el('p',{style:'margin:10px 0 0'},el('a',{href:'https://www.youtube.com/watch?v=RYF11G_zzsg',target:'_blank',rel:'noopener noreferrer'},'See it used (4:41)'),' on YouTube'),
-  el('p',{style:'margin:10px 0 0'},el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Read the guide to the AI Partners'),', a website drawn from a Gemini Notebook')),
+  guide('Prefer to read?')),
  el('section',{class:'think','aria-labelledby':'thinkh'},el('h2',{id:'thinkh'},'This tool will ask you to think'),
   el('p',{},'It asks questions. It does not suggest solutions or answer for you, but "not sure" is always a good answer. Expect about 10 minutes on this page. Then, in your AI chat, a short session usually takes 13 to 20 questions, and a full one 20 to 35.'),
   el('p',{},el('strong',{},'The first version is usually a draft. '),'It ends with a list of what you still have to find out. You can stop there, or come back with the answers and complete it.')));
