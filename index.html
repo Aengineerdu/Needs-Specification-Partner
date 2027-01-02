@@ -143,8 +143,8 @@ footer li{overflow-wrap:anywhere}
 <ul><li>Tell a problem from a solution, and state the problem without one.</li><li>Identify who is affected, who decides and whose view governs.</li><li>Set objectives that can be measured, and say which governs when two compete.</li><li>Settle conflicting requirements, with reasons.</li><li>Foresee what could go wrong, say what must happen then, and plan a test for it.</li><li>Say what is not known, and plan how to find out.</li></ul>
 <p>The assistant is told never to answer for users or to suggest solutions. The number of questions and the times shown are estimates. Only one full session has been timed, at about 75 minutes. Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p></details>
 <details><summary>Sources</summary><p>The topics, the way of questioning and the layout of the specification come from the Specification Partner Framing Method (v1, July 25, 2026). Guidance for environmental engineering, business, and building renewal comes from its domain packs (July 25 and 26, 2026), shortened. Conflicts for civil and architectural engineering come from the Specification Partner, Engineering Edition (v2, May 2026). The lists of what could go wrong, the rules for how deep each topic goes, and the guidance for every other field were written for this page. They are drafts that nobody in those fields has reviewed. In the engineering list, unchecked numbers and systems that do not work together come from Jim Mitchell's experience teaching architectural engineering. That a code is a minimum: <a href="https://codes.iccsafe.org/content/IBC2018P6/effective-use-of-the-international-building-code">International Building Code 2018, Effective Use</a>. Check the edition that applies where you are.</p></details>
-<p><a href="https://aengineerdu.github.io/AI-Partners-Home/feedback/ns/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
-<p>Needs Specification Partner · <span class="ver"></span> · Draft for testing · Next step: <a href="https://aengineerdu.github.io/Solution-Alternatives-Partner/">Solution Alternatives Partner</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
+<p><a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/ns/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
+<p>Needs Specification Partner · <span class="ver"></span> · Draft for testing · Next step: <a href="https://aengineerdu.github.io/Solution-Alternatives-Partner-JEMH-Claude/">Solution Alternatives Partner</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
@@ -538,7 +538,7 @@ c. Take what is still open one item at a time, most important first. Say what is
 d. If they still don't know, keep it open, ask who will find out and by when, and go on.
 e. After each answer, say which other sections it changes. If it clashes with something settled, use rule 7.
 f. Move an assumption to confirmed only when they say how it was checked.`;
-const SA='https://aengineerdu.github.io/Solution-Alternatives-Partner/';
+const SA='https://aengineerdu.github.io/Solution-Alternatives-Partner-JEMH-Claude/';
 function facts(){const L=[],add=(a,b)=>{if(b)L.push(a+': '+b)},n=left();
   add('Starting point',({project:'a new project, with a rough problem',idea:'only a rough idea. There may be no clear problem yet',assign:'an assignment or request that someone else wrote',review:'a written specification to review and update',resume:'a specification from an earlier session, to be completed',other:'something else'})[S.start]);
   add('In their words',clean(S.question));
@@ -689,7 +689,7 @@ In the reply with the specification, under YOUR TURN, write exactly this and ask
 What you do next is up to you:
 ${(()=>{const R=T.some(x=>x[0]==='R'),o=[['look','LOOK FOR AN EXISTING TOOL'+(soft()?' (suggested)':'')+'. Someone may have solved this already. I will start with what your present products can do, then search, and check what I find against this specification'+(R?' and its list of what could go wrong':'')+'.'],
   ['more','COMPLETE IT. Send the open questions to the people who can answer them. When you have answers, come back to this chat, attach any documents, and say: I have answers. In a new chat, attach this specification and start from the Needs Specification Partner page: choose We\'re completing a specification.'],
-  ['sol','GO ON TO SOLUTIONS. Open the Solution Alternatives Partner page (aengineerdu.github.io/Solution-Alternatives-Partner), choose We have a needs specification, and attach this one. Open questions can change which solution is best, so settle the important ones first.'],
+  ['sol','GO ON TO SOLUTIONS. Open the Solution Alternatives Partner page (aengineerdu.github.io/Solution-Alternatives-Partner-JEMH-Claude), choose We have a needs specification, and attach this one. Open questions can change which solution is best, so settle the important ones first.'],
   ['test','TEST SOMETHING YOU ALREADY HAVE. I will turn this specification into a test checklist for a tool, a script or a plan that you have found or built.'],
   ['stop','STOP HERE. Use it as it is. If you share it, say that it is a draft and point to the open questions.']];
   return (soft()?o:[o[4],o[1],o[0],o[2],o[3]]).map(([,t],i)=>'ABCDE'[i]+'. '+t).join('\n')})()}
@@ -699,9 +699,9 @@ ${soft()?'Before anyone builds anything, shall I look for an existing tool? Repl
 ### How did the Needs Specification Partner work for you?
 **Please tell us. It takes about a minute, and you don't need to sign in:**
 
-**[Give feedback on the Needs Specification Partner](https://aengineerdu.github.io/AI-Partners-Home/feedback/ns)**
+**[Give feedback on the Needs Specification Partner](https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/ns)**
 
-If that link opens a search page, copy this address into your browser instead: aengineerdu.github.io/AI-Partners-Home/feedback/ns"
+If that link opens a search page, copy this address into your browser instead: aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/ns"
 The last part of that text, from the horizontal line to the plain address, is the feedback request. Show it once in this chat, as the last thing in that reply, exactly as written. Keep the line above it, its large heading, its bold text and its blank lines, so that it stands apart from the list. Make "Give feedback" a link that people can click, to exactly the address given, and keep the plain address under it as ordinary text. Do not put it in the specification. Never ask for ratings here, and never fill in the feedback form for the users. Leave it out of later versions of the specification.
 Fill in the brackets. If the specification is complete, leave out COMPLETE IT and the last sentence of GO ON TO SOLUTIONS, and letter the rest again.
 
@@ -815,7 +815,7 @@ const opener=(id,next)=>el('input',{type:'file',id,accept:'.json,application/jso
 // Documents the page lists by itself, because the starting point calls for them
 const expected=()=>review()?['spec']:S.start==='assign'?['req']:resume()?[!S.prev.trim()&&'interim',['docs','both'].includes(S.how)&&'found'].filter(Boolean):[];
 // The link to the guide. Its address is set in the guide folder of AI Partners Home
-const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
+const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
 // Said once at the start, before any question, so that the effort is no surprise
 const think=()=>el('div',{class:'intro'},
  el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? What you leave with'),
@@ -958,7 +958,7 @@ const views=[
     [rv?'Updated specification':'Needs specification','Says what the project needs, what you decided and why, and what is still open'+(rv?'. It starts with a table of what changed':''),'Check it, then save it with your answers file. Send out the open questions.','Bring it back to complete it, or attach it when you compare solutions']].map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x)))))))],
   !word&&el('p',{},el('strong',{},'Changed your mind? '),'Choose "Yes, save documents" above before you close this page. It forgets your answers when you close it.'),
   el('p',{},el('strong',{},'Nothing needs to come back to this page today.'),' Come back when you have answers, or when something changes.'),
-  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/feedback/ns/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
+  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/ns/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
   el('details',{id:'stuck'},el('summary',{},'Optional: ready-made replies, if you are not sure what to say'),
   el('p',{},'Each button copies a reply. Paste it into the same chat and send it.'),
   el('ul',{class:'get'},[['I don\'t understand','Get the question in plainer words.','Please ask that again in plainer words, with a short example from a different project. Do not answer it for me.'],
